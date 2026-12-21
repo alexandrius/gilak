@@ -108,6 +108,44 @@
         <noscript><p class="demo-help">Studio uses English, Family uses Georgian, and Weekend uses Russian.</p></noscript>
       </section>
 
+      <section class="context-examples shell" id="apps-and-tabs" aria-labelledby="context-title">
+        <h2 id="context-title">A layout for each app and tab.</h2>
+        <div class="context-grid">
+          <article class="context-card">
+            <h3>Switch apps</h3>
+            <p>Keep English in Terminal and Georgian in Notes. Gilak restores each app’s layout as you switch.</p>
+            <div class="context-demo" data-context-demo>
+              <div class="app-choices" role="group" aria-label="Choose a sample app" hidden>
+                <button type="button" aria-pressed="true" data-context="Terminal" data-code="EN" data-layout-name="U.S. English">
+                  <span class="context-icon terminal-icon" aria-hidden="true">&gt;_</span> Terminal
+                </button>
+                <button type="button" aria-pressed="false" data-context="Notes" data-code="GE" data-layout-name="Georgian – QWERTY">
+                  <span class="context-icon notes-icon" aria-hidden="true"></span> Notes
+                </button>
+              </div>
+              <div class="context-result" role="status" aria-atomic="true">
+                <span><small>Active app</small><strong data-active-context>Terminal</strong></span>
+                <span class="layout-chip" data-active-layout data-layout="EN">U.S. English</span>
+              </div>
+            </div>
+          </article>
+          <article class="context-card">
+            <h3>Switch browser tabs</h3>
+            <p>Use English in a docs tab and Russian in a forum tab. Tabs with the same URL share a layout.</p>
+            <div class="context-demo" data-context-demo>
+              <div class="tab-choices" role="group" aria-label="Choose a sample browser tab" hidden>
+                <button type="button" aria-pressed="true" data-context="example.org/docs" data-code="EN" data-layout-name="U.S. English">Docs</button>
+                <button type="button" aria-pressed="false" data-context="example.net/forum" data-code="RU" data-layout-name="Russian">Forum</button>
+              </div>
+              <div class="context-result" role="status" aria-atomic="true">
+                <span><small>Active URL</small><strong data-active-context>example.org/docs</strong></span>
+                <span class="layout-chip" data-active-layout data-layout="EN">U.S. English</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="features shell" aria-label="Features">
         <article><h3>Per window</h3><p>Keep separate layouts for two windows in the same app.</p></article>
         <article><h3>Per chat</h3><p>Telegram chats and other distinct browser URLs can each have their own layout.</p></article>

@@ -224,6 +224,25 @@ playback.addEventListener("click", () => {
   else startAutoplay(true);
 });
 
+document.querySelectorAll("[data-context-demo]").forEach((example) => {
+  const choices = example.querySelectorAll("button");
+  const activeContext = example.querySelector("[data-active-context]");
+  const activeLayout = example.querySelector("[data-active-layout]");
+  example.querySelector('[role="group"]').hidden = false;
+
+  choices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+      if (choice.getAttribute("aria-pressed") === "true") return;
+
+      example.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      choice.setAttribute("aria-pressed", "true");
+      activeContext.textContent = choice.dataset.context;
+      activeLayout.dataset.layout = choice.dataset.code;
+      activeLayout.textContent = choice.dataset.layoutName;
+    });
+  });
+});
+
 const screenshotImage = document.querySelector("#screenshot-image");
 const screenshotTitle = document.querySelector("#screenshot-title");
 const screenshotLinks = document.querySelectorAll("#screenshot-link, #screenshot-fullsize");
