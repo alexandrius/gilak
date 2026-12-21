@@ -3,7 +3,7 @@
   <h1>Gilak</h1>
   <p><strong>Keyboard layout memory for macOS</strong></p>
   <p>Switch apps, windows, and web chats. Gilak brings back the keyboard layout you used there.</p>
-  <p><a href="docs/assets/website-preview.webp">Website preview</a> · <a href="#quick-start">Quick start</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
+  <p><a href="https://gilak.app">Website</a> · <a href="#quick-start">Quick start</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
 </div>
 
 ![Gilak Overview showing a saved Georgian layout for a Telegram chat](docs/assets/overview.webp)
