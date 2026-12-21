@@ -68,10 +68,10 @@
           <p class="eyebrow">How it works</p>
           <h2 id="workflow-title">Different chats.<br>Different keyboards.</h2>
           <p>Choose a layout once in each chat. When you come back, Gilak switches it for you.</p>
-          <p id="demo-help" class="demo-help">Pick a chat to take over. Autoplay resumes after 30 seconds of inactivity.</p>
+          <p id="demo-help" class="demo-help">Pick a chat or click the message field to take over. Autoplay resumes after 30 seconds of inactivity once you leave the field.</p>
         </div>
 
-        <div class="chat-demo" aria-label="Simulated chat and keyboard" aria-describedby="demo-help">
+        <div class="chat-demo" role="group" aria-label="Simulated chat" aria-describedby="demo-help">
           <div class="demo-toolbar">
             <span class="demo-brand"><span class="message-mark" aria-hidden="true"></span> Chats</span>
             <div class="playback">
@@ -87,21 +87,20 @@
             </div>
             <div class="conversation">
               <div class="conversation-heading">
-                <div><h3 id="chat-name">Studio</h3><span>Sample conversation</span></div>
-                <div class="layout-chip" data-layout="EN"><img src="assets/gilak.webp" width="26" height="26" alt=""><kbd id="layout-code">EN</kbd></div>
+                <h3 id="chat-name">Studio</h3>
+                <span>Sample conversation</span>
               </div>
               <div class="messages" id="messages" lang="en">
                 <p class="incoming">Are we still meeting at ten?</p>
                 <p class="outgoing">Yes! I’ll bring the notes.</p>
               </div>
-            </div>
-          </div>
-          <div class="keyboard">
-            <div class="keyboard-caption"><img src="assets/gilak.webp" width="28" height="28" alt=""><span>Active keyboard</span><strong id="layout-name">U.S. English</strong></div>
-            <div class="keyboard-rows" id="keyboard-rows" aria-hidden="true">
-              <div class="key-row"><kbd>q</kbd><kbd>w</kbd><kbd>e</kbd><kbd>r</kbd><kbd>t</kbd><kbd>y</kbd><kbd>u</kbd><kbd>i</kbd><kbd>o</kbd><kbd>p</kbd></div>
-              <div class="key-row"><kbd>a</kbd><kbd>s</kbd><kbd>d</kbd><kbd>f</kbd><kbd>g</kbd><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></div>
-              <div class="key-row"><kbd>z</kbd><kbd>x</kbd><kbd>c</kbd><kbd>v</kbd><kbd>b</kbd><kbd>n</kbd><kbd>m</kbd></div>
+              <div class="composer" hidden>
+                <div class="composer-label">
+                  <label for="message-draft">Message</label>
+                  <span id="layout-name" class="layout-chip" data-layout="EN">U.S. English</span>
+                </div>
+                <input id="message-draft" type="text" placeholder="Write a reply…" autocomplete="off" aria-describedby="layout-name">
+              </div>
             </div>
           </div>
           <span class="visually-hidden" id="demo-announcement" role="status" aria-atomic="true"></span>

@@ -2,17 +2,17 @@ const chats = {
   studio: {
     name: "Studio", code: "EN", layout: "U.S. English", language: "en",
     messages: ["Are we still meeting at ten?", "Yes! I’ll bring the notes."],
-    keys: ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
+    reply: "I’ll share the agenda, too.",
   },
   family: {
     name: "Family", code: "GE", layout: "Georgian – QWERTY", language: "ka",
     messages: ["კვირას მოხვალ?", "კი, შუადღისთვის მოვალ."],
-    keys: ["ქწერტყუიოპ", "ასდფგჰჯკლ", "ზხცვბნმ"],
+    reply: "წამოსვლამდე მოგწერ.",
   },
   weekend: {
     name: "Weekend", code: "RU", layout: "Russian", language: "ru",
     messages: ["Встретимся в парке в субботу?", "Да, буду там к трём!"],
-    keys: ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю"],
+    reply: "Захвачу кофе для нас.",
   },
 };
 
@@ -21,21 +21,24 @@ const chatList = demo.querySelector(".chat-list");
 const chatButtons = [...chatList.querySelectorAll("button")];
 const chatName = demo.querySelector("#chat-name");
 const messages = demo.querySelector("#messages");
-const layoutChip = demo.querySelector(".layout-chip");
-const layoutCode = demo.querySelector("#layout-code");
 const layoutName = demo.querySelector("#layout-name");
-const keyboard = demo.querySelector("#keyboard-rows");
+const composer = demo.querySelector(".composer");
+const messageDraft = demo.querySelector("#message-draft");
 const playback = demo.querySelector("#playback-button");
 const playbackState = demo.querySelector("#playback-state");
 const announcement = demo.querySelector("#demo-announcement");
 
-const switchDelay = 4000;
+const switchDelay = 4800;
 const idleDelay = 30000;
+const typingDelay = 75;
+const userDrafts = new Map();
 let activeChat = 0;
 let timer;
+let typingTimer;
 let mode;
 
 function showChat(index, announce = false) {
+  if (index !== activeChat) messageDraft.value = userDrafts.get(index) ?? "";
   activeChat = index;
   const chat = chats[chatButtons[index].dataset.chat];
   chatButtons.forEach((button, position) => {
@@ -45,48 +48,60 @@ function showChat(index, announce = false) {
   messages.lang = chat.language;
   messages.querySelector(".incoming").textContent = chat.messages[0];
   messages.querySelector(".outgoing").textContent = chat.messages[1];
-  layoutChip.dataset.layout = chat.code;
-  layoutCode.textContent = chat.code;
+  layoutName.dataset.layout = chat.code;
   layoutName.textContent = chat.layout;
-
-  keyboard.replaceChildren(...chat.keys.map((row) => {
-    const keys = document.createElement("div");
-    keys.className = "key-row";
-    keys.append(...Array.from(row, (letter) => {
-      const key = document.createElement("kbd");
-      key.textContent = letter;
-      return key;
-    }));
-    return keys;
-  }));
   if (announce) announcement.textContent = chat.name + " · " + chat.layout;
+}
+
+function typeSampleReply() {
+  if (userDrafts.has(activeChat)) return;
+
+  const chat = chats[chatButtons[activeChat].dataset.chat];
+  const letters = Array.from(chat.reply);
+  let index = 0;
+  function typeLetter() {
+    messageDraft.value += letters[index++];
+    if (index < letters.length) typingTimer = setTimeout(typeLetter, typingDelay);
+  }
+
+  typingTimer = setTimeout(typeLetter, 450);
 }
 
 function advanceChat() {
   showChat((activeChat + 1) % chatButtons.length);
+  typeSampleReply();
   timer = setTimeout(advanceChat, switchDelay);
 }
 
 function startAutoplay(advanceNow = false) {
   clearTimeout(timer);
+  clearTimeout(typingTimer);
   mode = "auto";
   playbackState.textContent = "Autoplay";
   playback.textContent = "Pause for 30s";
-  if (advanceNow) advanceChat();
-  else timer = setTimeout(advanceChat, switchDelay);
+  if (advanceNow) {
+    advanceChat();
+  } else {
+    typeSampleReply();
+    timer = setTimeout(advanceChat, switchDelay);
+  }
 }
 
 function takeControl() {
   if (mode === "reduced-motion") return;
 
   clearTimeout(timer);
+  clearTimeout(typingTimer);
   mode = "manual";
   playbackState.textContent = "Your turn";
   playback.textContent = "Resume autoplay";
-  timer = setTimeout(() => startAutoplay(true), idleDelay);
+  if (document.activeElement !== messageDraft) {
+    timer = setTimeout(() => startAutoplay(true), idleDelay);
+  }
 }
 
 chatList.hidden = false;
+composer.hidden = false;
 playback.hidden = false;
 playbackState.hidden = false;
 
@@ -103,6 +118,14 @@ chatButtons.forEach((button, index) => {
     takeControl();
     showChat(index, true);
   });
+});
+
+messageDraft.addEventListener("input", () => {
+  takeControl();
+  userDrafts.set(activeChat, messageDraft.value);
+});
+messageDraft.addEventListener("blur", () => {
+  if (mode === "manual") takeControl();
 });
 
 for (const eventName of ["pointerdown", "keydown", "focusin"]) {
