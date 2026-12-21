@@ -3,7 +3,7 @@
   <h1>Gilak</h1>
   <p><strong>Keyboard layout memory for macOS</strong></p>
   <p>Switch apps, windows, and web chats. Gilak brings back the keyboard layout you used there.</p>
-  <p><a href="https://alexandrius.github.io/gilak/">Website &amp; interactive demo</a> · <a href="#quick-start">Quick start</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
+  <p><a href="docs/assets/website-preview.webp">Website preview</a> · <a href="#quick-start">Quick start</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
 </div>
 
 ![Gilak Overview showing a saved Georgian layout for a Telegram chat](docs/assets/overview.webp)
@@ -53,7 +53,7 @@ make app
 python3 -m http.server 8000 --directory docs
 ```
 
-The static website preview is at [localhost:8000](http://localhost:8000).
+Open [localhost:8000](http://localhost:8000) to try the interactive layout demo and browse the website.
 
 - [GilakCore](Sources/GilakCore) contains the memory engine, state machine, URL parser, and persistence.
 - [Gilak](Sources/Gilak) contains the macOS system integrations and SwiftUI app.
