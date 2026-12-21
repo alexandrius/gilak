@@ -2,143 +2,97 @@
 import AppKit
 
 let outputPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "docs/icon-1024.png"
-let pixelSize: CGFloat = 1024
+let size = 1024
+let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
 
-guard let bitmap = NSBitmapImageRep(
-    bitmapDataPlanes: nil,
-    pixelsWide: Int(pixelSize),
-    pixelsHigh: Int(pixelSize),
-    bitsPerSample: 8,
-    samplesPerPixel: 4,
-    hasAlpha: true,
-    isPlanar: false,
-    colorSpaceName: .deviceRGB,
-    bytesPerRow: 0,
-    bitsPerPixel: 0
+guard let context = CGContext(
+    data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+    space: colorSpace, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
 ) else {
-    fatalError("Could not allocate bitmap")
-}
-bitmap.size = NSSize(width: pixelSize, height: pixelSize)
-
-guard let context = NSGraphicsContext(bitmapImageRep: bitmap) else {
-    fatalError("Could not create graphics context")
-}
-NSGraphicsContext.saveGraphicsState()
-NSGraphicsContext.current = context
-context.imageInterpolation = .high
-
-let full = NSRect(x: 0, y: 0, width: pixelSize, height: pixelSize)
-NSColor.clear.setFill()
-full.fill()
-
-let inset: CGFloat = 86
-let iconRect = full.insetBy(dx: inset, dy: inset)
-let corner: CGFloat = 190
-let iconPath = NSBezierPath(roundedRect: iconRect, xRadius: corner, yRadius: corner)
-
-// Soft drop shadow under the tile.
-NSGraphicsContext.saveGraphicsState()
-let shadow = NSShadow()
-shadow.shadowColor = NSColor.black.withAlphaComponent(0.30)
-shadow.shadowBlurRadius = 42
-shadow.shadowOffset = NSSize(width: 0, height: -22)
-shadow.set()
-NSColor.black.setFill()
-iconPath.fill()
-NSGraphicsContext.restoreGraphicsState()
-
-// Indigo -> cyan gradient.
-NSGraphicsContext.saveGraphicsState()
-iconPath.addClip()
-let gradient = NSGradient(colors: [
-    NSColor(calibratedRed: 0.39, green: 0.47, blue: 1.00, alpha: 1),
-    NSColor(calibratedRed: 0.25, green: 0.64, blue: 0.96, alpha: 1),
-    NSColor(calibratedRed: 0.15, green: 0.77, blue: 0.85, alpha: 1)
-])!
-gradient.draw(in: iconRect, angle: -58)
-
-// Translucent decorative light blobs.
-NSColor.white.withAlphaComponent(0.10).setFill()
-NSBezierPath(ovalIn: NSRect(x: iconRect.maxX - 360, y: iconRect.maxY - 280, width: 520, height: 520)).fill()
-NSColor.white.withAlphaComponent(0.07).setFill()
-NSBezierPath(ovalIn: NSRect(x: iconRect.minX - 210, y: iconRect.minY - 230, width: 560, height: 560)).fill()
-
-// Subtle inner border.
-NSColor.white.withAlphaComponent(0.20).setStroke()
-let border = NSBezierPath(roundedRect: iconRect.insetBy(dx: 4, dy: 4), xRadius: corner - 4, yRadius: corner - 4)
-border.lineWidth = 5
-border.stroke()
-
-// Three tiny window dots in the top-left, hinting at per-window memory.
-let dotColors: [NSColor] = [
-    NSColor.white.withAlphaComponent(0.88),
-    NSColor.white.withAlphaComponent(0.58),
-    NSColor.white.withAlphaComponent(0.38)
-]
-for (index, color) in dotColors.enumerated() {
-    color.setFill()
-    let x = iconRect.minX + 108 + CGFloat(index) * 46
-    let y = iconRect.maxY - 132
-    NSBezierPath(ovalIn: NSRect(x: x, y: y, width: 26, height: 26)).fill()
+    fatalError("Could not create the icon canvas")
 }
 
-// White keyboard glyph.
-var symbolConfig = NSImage.SymbolConfiguration(pointSize: 330, weight: .semibold)
-symbolConfig = symbolConfig.applying(NSImage.SymbolConfiguration(paletteColors: [NSColor.white]))
-if let symbol = NSImage(systemSymbolName: "keyboard.fill", accessibilityDescription: nil)?
-    .withSymbolConfiguration(symbolConfig) {
-    let symbolSize = symbol.size
-    let scale = min(560 / symbolSize.width, 560 / symbolSize.height)
-    let drawSize = NSSize(width: symbolSize.width * scale, height: symbolSize.height * scale)
-    let origin = NSPoint(
-        x: (pixelSize - drawSize.width) / 2,
-        y: (pixelSize - drawSize.height) / 2 - 22
+func color(_ hex: UInt32, alpha: CGFloat = 1) -> CGColor {
+    CGColor(
+        red: CGFloat((hex >> 16) & 255) / 255,
+        green: CGFloat((hex >> 8) & 255) / 255,
+        blue: CGFloat(hex & 255) / 255,
+        alpha: alpha
     )
-    NSGraphicsContext.saveGraphicsState()
-    let glyphShadow = NSShadow()
-    glyphShadow.shadowColor = NSColor.black.withAlphaComponent(0.22)
-    glyphShadow.shadowBlurRadius = 18
-    glyphShadow.shadowOffset = NSSize(width: 0, height: -8)
-    glyphShadow.set()
-    symbol.draw(in: NSRect(origin: origin, size: drawSize), from: .zero, operation: .sourceOver, fraction: 0.97)
-    NSGraphicsContext.restoreGraphicsState()
 }
 
-// Small language pill at the bottom.
-let pillRect = NSRect(x: (pixelSize - 372) / 2, y: iconRect.minY + 94, width: 372, height: 84)
-let pillPath = NSBezierPath(roundedRect: pillRect, xRadius: 43, yRadius: 43)
-NSColor.white.withAlphaComponent(0.18).setFill()
-pillPath.fill()
-NSColor.white.withAlphaComponent(0.35).setStroke()
-pillPath.lineWidth = 3
-pillPath.stroke()
-
-let pillText = "EN  ·  GE  ·  RU" as NSString
-let paragraph = NSMutableParagraphStyle()
-paragraph.alignment = .center
-let attrs: [NSAttributedString.Key: Any] = [
-    .font: NSFont.monospacedSystemFont(ofSize: 32, weight: .bold),
-    .foregroundColor: NSColor.white.withAlphaComponent(0.96),
-    .paragraphStyle: paragraph,
-    .kern: 1.2
-]
-let textSize = pillText.size(withAttributes: attrs)
-pillText.draw(
-    in: NSRect(
-        x: pillRect.minX,
-        y: pillRect.midY - textSize.height / 2 + 1,
-        width: pillRect.width,
-        height: textSize.height
-    ),
-    withAttributes: attrs
-)
-
-NSGraphicsContext.restoreGraphicsState()
-NSGraphicsContext.restoreGraphicsState()
-
-guard let png = bitmap.representation(using: .png, properties: [:]) else {
-    fatalError("Could not encode PNG")
+func rounded(_ rect: CGRect, radius: CGFloat) -> CGPath {
+    CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
 }
+
+func fill(_ path: CGPath, with color: CGColor) {
+    context.addPath(path)
+    context.setFillColor(color)
+    context.fillPath()
+}
+
+func stroke(_ path: CGPath, with color: CGColor, width: CGFloat) {
+    context.addPath(path)
+    context.setStrokeColor(color)
+    context.setLineWidth(width)
+    context.strokePath()
+}
+
+func gradient(_ path: CGPath, in rect: CGRect, colors: [CGColor]) {
+    context.saveGState()
+    context.addPath(path)
+    context.clip()
+    let gradient = CGGradient(colorsSpace: colorSpace, colors: colors as CFArray, locations: nil)!
+    context.drawLinearGradient(
+        gradient,
+        start: CGPoint(x: rect.minX, y: rect.maxY),
+        end: CGPoint(x: rect.maxX, y: rect.minY),
+        options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
+    )
+    context.restoreGState()
+}
+
+let tile = CGRect(x: 92, y: 92, width: 840, height: 840)
+let outline = rounded(tile, radius: 192)
+
+context.saveGState()
+context.setShadow(offset: CGSize(width: 0, height: -24), blur: 52, color: color(0x322653, alpha: 0.28))
+fill(outline, with: color(0x3B315D))
+context.restoreGState()
+
+gradient(outline, in: tile, colors: [color(0x584579), color(0x302649), color(0x201A33)])
+stroke(rounded(tile.insetBy(dx: 4, dy: 4), radius: 188), with: color(0xE9D7FF, alpha: 0.23), width: 6)
+
+// The rear keyboard peeks out along the top and right edges of the active one.
+let rear = CGRect(x: 306, y: 462, width: 452, height: 238)
+let rearOutline = rounded(rear, radius: 70)
+gradient(rearOutline, in: rear, colors: [color(0xF8D7FF), color(0xBFA2FD), color(0x8B64D9)])
+stroke(rounded(rear.insetBy(dx: 4, dy: 4), radius: 66), with: color(0xFFF3FF, alpha: 0.45), width: 5)
+
+let front = CGRect(x: 254, y: 316, width: 488, height: 286)
+let edge = front.offsetBy(dx: 0, dy: -28)
+context.saveGState()
+context.setShadow(offset: CGSize(width: 0, height: -20), blur: 30, color: color(0x171025, alpha: 0.55))
+fill(rounded(edge, radius: 72), with: color(0x8775B7))
+context.restoreGState()
+
+gradient(rounded(front, radius: 72), in: front, colors: [color(0xFFFFFF), color(0xF1E9FF), color(0xCBB9F4)])
+stroke(rounded(front.insetBy(dx: 4, dy: 4), radius: 68), with: color(0xFFFFFF, alpha: 0.62), width: 6)
+
+let keyColor = color(0x51416F)
+for row in 0..<2 {
+    for column in 0..<5 {
+        let key = CGRect(x: 318 + column * 76, y: 472 - row * 58, width: 54, height: 40)
+        fill(rounded(key, radius: 13), with: row == 0 && column == 0 ? color(0x9E62D8) : keyColor)
+    }
+}
+fill(rounded(CGRect(x: 394, y: 356, width: 206, height: 35), radius: 12), with: keyColor)
+
+guard let image = context.makeImage(),
+      let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
+    fatalError("Could not encode the icon")
+}
+
 let url = URL(fileURLWithPath: outputPath)
 try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
 try png.write(to: url)

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gilak — Keyboard layout memory for Mac</title>
   <meta name="description" content="Gilak remembers your keyboard layout for each app, window, and web chat, then restores it when you switch back.">
-  <meta name="theme-color" content="#f8f9fd">
+  <meta name="theme-color" content="#f2eaf5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gilak — Keyboard layout memory for Mac">
   <meta property="og:description" content="Switch apps. Keep the right keyboard.">
@@ -20,114 +20,125 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <a class="brand" href="./"><img src="assets/gilak.webp" width="36" height="36" alt="">Gilak</a>
-    <nav aria-label="Main">
-      <a href="#how-it-works">How it works</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="https://github.com/alexandrius/gilak">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="./"><img src="assets/gilak.webp" width="38" height="38" alt="">Gilak</a>
+      <nav aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#screenshots">Screenshots</a>
+        <a class="nav-source" href="https://github.com/alexandrius/gilak">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-  <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> KEYBOARD LAYOUT MEMORY FOR MAC</p>
-        <h1 id="hero-title">Switch apps.<br>Keep the right<br class="hero-break"> <em>keyboard.</em></h1>
-        <p class="lead">Gilak remembers the input source you use in each app, window, and web chat. It brings it back the moment you return.</p>
-        <div class="actions">
-          <a class="button primary" href="#get-gilak">Get Gilak <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="https://github.com/alexandrius/gilak">View source <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="requirement">macOS 14 or later <span aria-hidden="true">·</span> Runs locally</p>
-      </div>
-
-      <figure class="hero-visual">
-        <div class="preview">
-          <div class="preview-label">GILAK <span aria-hidden="true">/</span> OVERVIEW</div>
-          <a class="hero-shot" href="assets/overview.webp" aria-label="Open the full Gilak Overview screenshot">
-            <img src="assets/overview.webp" alt="Gilak Overview showing a Georgian keyboard rule for a Telegram chat in Chrome" width="1140" height="700" fetchpriority="high">
-          </a>
-          <div class="preview-footer" aria-hidden="true">
-            <span class="keycap key-en">EN</span><span class="key-arrow">→</span>
-            <span class="keycap key-ge">GE</span><span class="key-arrow">→</span>
-            <span class="keycap key-ru">RU</span>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Keyboard layout memory for macOS</p>
+          <h1 id="hero-title">Switch apps.<br>Keep the right keyboard.</h1>
+          <p class="lead">Gilak remembers the keyboard layout you use in each app, window, and web chat, then restores it when you switch back.</p>
+          <div class="actions">
+            <a class="button primary" href="#get-gilak">Get Gilak <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#how-it-works">See how it works <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-      </figure>
-    </section>
 
-    <section class="workflow" id="how-it-works" aria-labelledby="workflow-title">
-      <div class="shell workflow-grid">
-        <div>
-          <p class="eyebrow">HOW IT WORKS</p>
-          <h2 id="workflow-title">Pick a layout once.<br>Gilak remembers it.</h2>
-          <p>Use the macOS input switcher as usual. Gilak saves your choice for the focused context and restores it when you come back.</p>
-        </div>
-        <div class="demo">
-          <div class="demo-heading">
-            <h3>Try switching contexts</h3>
-            <span>Interactive demo</span>
+        <figure class="product-shot" id="screenshots">
+          <div class="app-window">
+            <div class="window-bar">
+              <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="screenshot-title">Gilak Overview</span>
+              <a id="screenshot-fullsize" href="assets/overview.webp">Full size <span aria-hidden="true">↗</span></a>
+            </div>
+            <a id="screenshot-link" class="screenshot-link" href="assets/overview.webp">
+              <img id="screenshot-image" src="assets/overview.webp" alt="Gilak Overview with Georgian selected for a Telegram chat in Chrome" width="2280" height="1400" fetchpriority="high">
+            </a>
           </div>
-          <div class="demo-options" aria-label="Example contexts" hidden>
-            <button type="button" data-code="EN" data-layout="U.S." data-context="Terminal" aria-pressed="true"><span>Terminal</span><kbd>EN</kbd></button>
-            <button type="button" data-code="GE" data-layout="Georgian – QWERTY" data-context="Telegram · Family chat" aria-pressed="false"><span>Telegram · Family chat</span><kbd>GE</kbd></button>
-            <button type="button" data-code="RU" data-layout="Russian – Phonetic" data-context="Telegram · Project chat" aria-pressed="false"><span>Telegram · Project chat</span><kbd>RU</kbd></button>
-          </div>
-          <noscript><ul class="demo-examples"><li>Terminal <kbd>EN</kbd></li><li>Telegram · Family chat <kbd>GE</kbd></li><li>Telegram · Project chat <kbd>RU</kbd></li></ul></noscript>
-          <div class="demo-output" data-code="EN" role="status" aria-atomic="true">
-            <span class="keycap" id="demo-code">EN</span>
-            <span><strong id="demo-layout">U.S.</strong><span id="demo-context">Terminal</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="details shell" aria-label="Features">
-      <article><h3>Separate rules for open windows</h3><p>Keep one layout in your editor and another in Terminal. New windows can start with the app’s last layout.</p></article>
-      <article><h3>Separate rules for web chats</h3><p>Gilak can tell Telegram chats and other distinct browser URLs apart. Tabs with the same URL share a rule.</p></article>
-      <article><h3>Rules stay on your Mac</h3><p>Gilak stores layout rules locally and skips recognized private windows. The app has no accounts, analytics, or keystroke logging.</p></article>
-    </section>
-
-    <section class="gallery shell" id="screenshots" aria-labelledby="gallery-title">
-      <p class="eyebrow">INSIDE GILAK</p>
-      <h2 id="gallery-title">See what Gilak remembers.</h2>
-      <div class="gallery-grid">
-        <figure>
-          <a href="assets/overview.webp"><img src="assets/overview.webp" width="1140" height="700" loading="lazy" alt="Open full Overview screenshot showing the active context and keyboard layout"></a>
-          <figcaption><strong>Overview</strong><span>See the current input source and the rule that selected it.</span></figcaption>
+          <figcaption>
+            <div class="screenshot-options" aria-label="App screenshots">
+              <a href="assets/overview.webp" data-view="Overview" data-alt="Gilak Overview with Georgian selected for a Telegram chat in Chrome" aria-current="true">Overview</a>
+              <a href="assets/rules.webp" data-view="Layout Rules" data-alt="Gilak Layout Rules showing saved keyboard layouts for web pages and Telegram chats">Layout Rules</a>
+            </div>
+            <span>macOS app with sample rules</span>
+          </figcaption>
         </figure>
-        <figure>
-          <a href="assets/rules.webp"><img src="assets/rules.webp" width="1140" height="700" loading="lazy" alt="Open full Layout Rules screenshot showing saved web rules with layout chips"></a>
-          <figcaption><strong>Layout Rules</strong><span>Find, edit, or forget a saved layout.</span></figcaption>
-        </figure>
-      </div>
-      <p class="sample-note">Screenshots show the macOS app with sample rules.</p>
-    </section>
+      </section>
 
-    <section class="install shell" id="get-gilak" aria-labelledby="install-title">
-      <div class="install-panel">
-        <div>
-          <p class="eyebrow">INSTALL FROM SOURCE</p>
-          <h2 id="install-title">Get Gilak for Mac.</h2>
-          <p>Requires macOS 14+ and the Swift 5.10+ toolchain. Add the input sources you want to use in System Settings.</p>
-          <a class="button secondary" href="https://github.com/alexandrius/gilak#quick-start">Read the setup guide <span aria-hidden="true">↗</span></a>
+      <section class="workflow shell" id="how-it-works" aria-labelledby="workflow-title">
+        <div class="section-copy">
+          <p class="eyebrow">How it works</p>
+          <h2 id="workflow-title">Different chats.<br>Different keyboards.</h2>
+          <p>Choose a layout once in each chat. When you come back, Gilak switches it for you.</p>
+          <p id="demo-help" class="demo-help">Pick a chat to take over. Autoplay resumes after 30 seconds of inactivity.</p>
         </div>
-        <div class="terminal">
-          <div class="terminal-heading"><span>Terminal</span><button id="copy" type="button" hidden>Copy commands</button></div>
-          <pre><code id="install-commands">git clone https://github.com/alexandrius/gilak.git
+
+        <div class="chat-demo" aria-label="Simulated chat and keyboard" aria-describedby="demo-help">
+          <div class="demo-toolbar">
+            <span class="demo-brand"><span class="message-mark" aria-hidden="true"></span> Chats</span>
+            <div class="playback">
+              <span id="playback-state" hidden>Autoplay</span>
+              <button id="playback-button" class="playback-button" type="button" hidden>Pause</button>
+            </div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-list" role="group" aria-label="Sample chats" hidden>
+              <button type="button" data-chat="studio" aria-pressed="true"><span class="avatar avatar-en" aria-hidden="true">S</span><span class="chat-label"><strong>Studio</strong><small>English</small></span><kbd>EN</kbd></button>
+              <button type="button" data-chat="family" aria-pressed="false"><span class="avatar avatar-ge" aria-hidden="true">თ</span><span class="chat-label"><strong>Family</strong><small>Georgian</small></span><kbd>GE</kbd></button>
+              <button type="button" data-chat="weekend" aria-pressed="false"><span class="avatar avatar-ru" aria-hidden="true">В</span><span class="chat-label"><strong>Weekend</strong><small>Russian</small></span><kbd>RU</kbd></button>
+            </div>
+            <div class="conversation">
+              <div class="conversation-heading">
+                <div><h3 id="chat-name">Studio</h3><span>Sample conversation</span></div>
+                <div class="layout-chip" data-layout="EN"><img src="assets/gilak.webp" width="26" height="26" alt=""><kbd id="layout-code">EN</kbd></div>
+              </div>
+              <div class="messages" id="messages" lang="en">
+                <p class="incoming">Are we still meeting at ten?</p>
+                <p class="outgoing">Yes! I’ll bring the notes.</p>
+              </div>
+            </div>
+          </div>
+          <div class="keyboard">
+            <div class="keyboard-caption"><img src="assets/gilak.webp" width="28" height="28" alt=""><span>Active keyboard</span><strong id="layout-name">U.S. English</strong></div>
+            <div class="keyboard-rows" id="keyboard-rows" aria-hidden="true">
+              <div class="key-row"><kbd>q</kbd><kbd>w</kbd><kbd>e</kbd><kbd>r</kbd><kbd>t</kbd><kbd>y</kbd><kbd>u</kbd><kbd>i</kbd><kbd>o</kbd><kbd>p</kbd></div>
+              <div class="key-row"><kbd>a</kbd><kbd>s</kbd><kbd>d</kbd><kbd>f</kbd><kbd>g</kbd><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></div>
+              <div class="key-row"><kbd>z</kbd><kbd>x</kbd><kbd>c</kbd><kbd>v</kbd><kbd>b</kbd><kbd>n</kbd><kbd>m</kbd></div>
+            </div>
+          </div>
+          <span class="visually-hidden" id="demo-announcement" role="status" aria-atomic="true"></span>
+        </div>
+        <noscript><p class="demo-help">Studio uses English, Family uses Georgian, and Weekend uses Russian.</p></noscript>
+      </section>
+
+      <section class="features shell" aria-label="Features">
+        <article><h3>Per window</h3><p>Keep separate layouts for two windows in the same app.</p></article>
+        <article><h3>Per chat</h3><p>Telegram chats and other distinct browser URLs can each have their own layout.</p></article>
+        <article><h3>On your Mac</h3><p>Layout rules stay on your device. Gilak skips recognized private windows.</p></article>
+      </section>
+
+      <section class="install shell" id="get-gilak" aria-labelledby="install-title">
+        <div class="install-panel">
+          <div>
+            <p class="eyebrow">Install from source</p>
+            <h2 id="install-title">Get Gilak for Mac.</h2>
+            <p>Requires macOS 14+ and Swift 5.10+. Add your preferred input sources in System Settings.</p>
+            <a class="button secondary" href="https://github.com/alexandrius/gilak#quick-start">Read the setup guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="terminal">
+            <div class="terminal-heading"><span>Terminal</span><button id="copy" type="button" hidden>Copy commands</button></div>
+            <pre><code id="install-commands">git clone https://github.com/alexandrius/gilak.git
 cd gilak
 make app
 open dist/Gilak.app</code></pre>
-          <span class="visually-hidden" id="copy-status" role="status"></span>
+            <span class="visually-hidden" id="copy-status" role="status"></span>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer shell">
-    <a class="brand" href="./"><img src="assets/gilak.webp" width="32" height="32" alt="">Gilak</a>
-    <a href="https://github.com/alexandrius/gilak/issues">Report an issue <span aria-hidden="true">↗</span></a>
-  </footer>
+    <footer class="site-footer shell">
+      <a class="brand" href="./"><img src="assets/gilak.webp" width="34" height="34" alt="">Gilak</a>
+      <a href="https://github.com/alexandrius/gilak/issues">Report an issue <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
 </body>
 </html>

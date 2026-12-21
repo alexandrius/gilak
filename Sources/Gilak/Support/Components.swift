@@ -7,22 +7,36 @@ import SwiftUI
 struct AppLogoView: View {
     var size: CGFloat = 34
 
+    private static let bundledIcon = Bundle.main.url(forResource: "AppIcon", withExtension: "icns")
+        .flatMap { NSImage(contentsOf: $0) }
+
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [Theme.accent, Theme.cyan],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-            Image(systemName: "keyboard.fill")
-                .font(.system(size: size * 0.48, weight: .semibold))
-                .foregroundStyle(.white)
+        Group {
+            if let icon = Self.bundledIcon {
+                Image(nsImage: icon)
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFit()
+                    .scaleEffect(1.16)
+                    .accessibilityHidden(true)
+            } else {
+                ZStack {
+                    RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [Theme.accent, Theme.cyan],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                    Image(systemName: "keyboard.fill")
+                        .font(.system(size: size * 0.48, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+                .shadow(color: Theme.accent.opacity(0.28), radius: 6, x: 0, y: 3)
+            }
         }
         .frame(width: size, height: size)
-        .shadow(color: Theme.accent.opacity(0.28), radius: 6, x: 0, y: 3)
     }
 }
 

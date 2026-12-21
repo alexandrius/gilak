@@ -53,7 +53,7 @@ make app
 python3 -m http.server 8000 --directory docs
 ```
 
-Open [localhost:8000](http://localhost:8000) to try the interactive layout demo and browse the website.
+Open [localhost:8000](http://localhost:8000) to try the chat demo. Pick a conversation to see its keyboard layout. Autoplay resumes after 30 seconds of inactivity.
 
 - [GilakCore](Sources/GilakCore) contains the memory engine, state machine, URL parser, and persistence.
 - [Gilak](Sources/Gilak) contains the macOS system integrations and SwiftUI app.
