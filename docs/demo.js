@@ -16,6 +16,29 @@ const chats = {
   },
 };
 
+// Printable keys from the macOS U.S., Georgian QWERTY, and Russian layouts.
+// A space in the Georgian Shift row marks a key with no assigned character.
+const keyCodes = [
+  "Backquote", ...Array.from("1234567890", (digit) => "Digit" + digit), "Minus", "Equal",
+  ...Array.from("QWERTYUIOP", (letter) => "Key" + letter), "BracketLeft", "BracketRight", "Backslash",
+  ...Array.from("ASDFGHJKL", (letter) => "Key" + letter), "Semicolon", "Quote",
+  ...Array.from("ZXCVBNM", (letter) => "Key" + letter), "Comma", "Period", "Slash", "IntlBackslash",
+];
+const layoutCharacters = {
+  EN: [
+    "\u00601234567890-=" + "qwertyuiop[]\\" + "asdfghjkl;'" + "zxcvbnm,./§",
+    "~!@#$%^&*()_+" + "QWERTYUIOP{}|" + 'ASDFGHJKL:"' + "ZXCVBNM<>?±",
+  ],
+  GE: [
+    "„1234567890-=" + "ქწერტყუიოპ[]\\" + "ასდფგჰჯკლ;'" + "ზხცვბნმ,./§",
+    "“!@#$%^&*()_+" + " ჭ ღთ   \u0060~{}|" + ' შ    ჟ  :"' + "ძ ჩ    <>?±",
+  ],
+  RU: [
+    "]1234567890-=" + "йцукенгшщзхъё" + "фывапролджэ" + "ячсмитьбю/>",
+    '[!"№%:,.;()_+' + "ЙЦУКЕНГШЩЗХЪЁ" + "ФЫВАПРОЛДЖЭ" + "ЯЧСМИТЬБЮ?<",
+  ],
+};
+
 const demo = document.querySelector(".chat-demo");
 const chatList = demo.querySelector(".chat-list");
 const chatButtons = [...chatList.querySelectorAll("button")];
@@ -36,6 +59,30 @@ let activeChat = 0;
 let timer;
 let typingTimer;
 let mode;
+let insertingLayoutText = false;
+
+function layoutCharacter(layout, position, shifted, capsLock = false) {
+  if (capsLock && layout === "GE") {
+    return keyCodes[position] === "IntlBackslash" ? "" : layoutCharacters.EN[Number(shifted)][position];
+  }
+  const character = layoutCharacters[layout][Number(shifted)][position].trim();
+  return capsLock ? character.toUpperCase() : character;
+}
+
+function insertLayoutText(text) {
+  if (!text) return;
+
+  insertingLayoutText = true;
+  try {
+    // Use a browser edit when available so mapped typing joins the native undo history.
+    if (!document.execCommand("insertText", false, text)) {
+      messageDraft.setRangeText(text, messageDraft.selectionStart, messageDraft.selectionEnd, "end");
+      messageDraft.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
+    }
+  } finally {
+    insertingLayoutText = false;
+  }
+}
 
 function showChat(index, announce = false) {
   if (index !== activeChat) messageDraft.value = userDrafts.get(index) ?? "";
@@ -118,6 +165,39 @@ chatButtons.forEach((button, index) => {
     takeControl();
     showChat(index, true);
   });
+});
+
+messageDraft.addEventListener("keydown", (event) => {
+  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+
+  const position = keyCodes.indexOf(event.code);
+  if (position === -1) return;
+
+  const layout = layoutName.dataset.layout;
+  const text = layoutCharacter(layout, position, event.shiftKey, event.getModifierState("CapsLock"));
+  if (layout === "EN" && text === event.key) return;
+
+  event.preventDefault();
+  insertLayoutText(text);
+});
+
+messageDraft.addEventListener("beforeinput", (event) => {
+  // Virtual keyboards may send a character with no physical key code.
+  if (insertingLayoutText || !event.cancelable || event.isComposing || event.inputType !== "insertText" || event.data?.length !== 1) return;
+
+  const layout = layoutName.dataset.layout;
+  if (layout === "EN") return;
+
+  const [plain, shifted] = layoutCharacters.EN;
+  const plainPosition = plain.indexOf(event.data);
+  const position = plainPosition === -1 ? shifted.indexOf(event.data) : plainPosition;
+  if (position === -1) return;
+
+  const text = layoutCharacter(layout, position, plainPosition === -1);
+  if (text === event.data) return;
+
+  event.preventDefault();
+  insertLayoutText(text);
 });
 
 messageDraft.addEventListener("input", () => {
