@@ -155,13 +155,17 @@
       <section class="install shell" id="get-gilak" aria-labelledby="install-title">
         <div class="install-panel">
           <div>
-            <p class="eyebrow">Install from source</p>
+            <p class="eyebrow">Download for macOS</p>
             <h2 id="install-title">Get Gilak for Mac.</h2>
-            <p>Requires macOS 14+ and Swift 5.10+. Add your preferred input sources in System Settings.</p>
-            <a class="button secondary" href="https://github.com/alexandrius/gilak#quick-start">Read the setup guide <span aria-hidden="true">↗</span></a>
+            <p class="install-meta">Version 1.0.0 · Apple Silicon (arm64) · macOS 14+ · 1.5 MB</p>
+            <div class="install-actions">
+              <a class="button primary" href="https://github.com/alexandrius/gilak/releases/download/v1.0.0/Gilak-1.0.0-macos-arm64.zip">Download Gilak 1.0.0 <span aria-hidden="true">↓</span></a>
+              <a class="button secondary" href="https://github.com/alexandrius/gilak/releases/tag/v1.0.0">Release notes <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="install-note">Signed build, not notarized yet. On first launch, right-click <strong>Gilak</strong> → <strong>Open</strong>, or allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. Then click <strong>Set Up Access</strong> and choose the apps Gilak may distinguish. <a href="https://github.com/alexandrius/gilak/blob/main/docs/SETUP.md">Setup guide</a>.</p>
           </div>
           <div class="terminal">
-            <div class="terminal-heading"><span>Terminal</span><button id="copy" type="button" hidden>Copy commands</button></div>
+            <div class="terminal-heading"><span>Or build from source</span><button id="copy" type="button" hidden>Copy commands</button></div>
             <pre><code id="install-commands">git clone https://github.com/alexandrius/gilak.git
 cd gilak
 make app

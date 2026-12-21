@@ -3,7 +3,7 @@
   <h1>Gilak</h1>
   <p><strong>Keyboard layout memory for macOS</strong></p>
   <p>Switch apps, windows, and web chats. Gilak brings back the keyboard layout you used there.</p>
-  <p><a href="https://gilak.app">Website</a> · <a href="#quick-start">Quick start</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
+  <p><a href="https://github.com/alexandrius/gilak/releases/latest"><strong>Download</strong></a> · <a href="https://gilak.app">Website</a> · <a href="#build-from-source">Build from source</a> · <a href="docs/SETUP.md">Setup &amp; troubleshooting</a></p>
 </div>
 
 ![Gilak Overview showing a saved Georgian layout for a Telegram chat](docs/assets/overview.webp)
@@ -18,7 +18,20 @@
 
 Change the input source with the standard macOS shortcut or input menu. Gilak learns your choice and restores it when you return. The menu bar shows the active layout and lets you pause monitoring. Open **Layout Rules** to search, change, or forget a rule.
 
-## Quick start
+## Download
+
+[**Download Gilak 1.0.0 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.0) — Apple Silicon (arm64), macOS 14 or later, ~1.5 MB.
+
+- Direct link: [`Gilak-1.0.0-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.0/Gilak-1.0.0-macos-arm64.zip)
+- SHA-256: `dd2d797258794ced4633f9dd56575ac0be8e103f30d2335037c612ed36d51819` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.0/Gilak-1.0.0-macos-arm64.zip.sha256))
+
+1. Unzip the download and move `Gilak.app` to `/Applications`.
+2. The build is signed, but not notarized yet. On first launch, if macOS blocks it, right-click `Gilak.app` → **Open**, or go to **System Settings › Privacy & Security** and click **Open Anyway**.
+3. Click **Set Up Access** in Gilak and follow [Setup & troubleshooting](docs/SETUP.md).
+
+Intel Macs can build from source below.
+
+## Build from source
 
 You need **macOS 14 or later**, **Swift 5.10 or later** (Xcode 15.3+), and your preferred input sources enabled under **System Settings › Keyboard › Input Sources**.
 

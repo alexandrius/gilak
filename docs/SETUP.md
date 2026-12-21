@@ -1,5 +1,11 @@
 # Gilak setup and troubleshooting
 
+## Install
+
+Download [`Gilak-1.0.0-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.0/Gilak-1.0.0-macos-arm64.zip) (Apple Silicon, macOS 14+) from [GitHub Releases](https://github.com/alexandrius/gilak/releases/latest), unzip it, and move `Gilak.app` to `/Applications`.
+
+This first build is signed but **not notarized yet**, so macOS may block the first launch. Right-click `Gilak.app` → **Open**, or go to **System Settings › Privacy & Security** and click **Open Anyway**. You only need to do this once per copy. On Intel Macs, build from source with `make app` instead.
+
 ## Window and web access
 
 Gilak uses macOS Accessibility APIs to identify the focused window and read the document URL exposed by a browser. App-level layout memory is available before you grant access.
