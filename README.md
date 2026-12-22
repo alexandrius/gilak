@@ -22,10 +22,10 @@ Use **Check for Updates…** in the menu bar or **Updates** in Gilak’s Setting
 
 ## Download
 
-[**Download Gilak 1.0.3 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.3) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
+[**Download Gilak 1.0.4 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.4) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
 
-- Direct link: [`Gilak-1.0.3-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.3/Gilak-1.0.3-macos-arm64.zip)
-- SHA-256: `799df4facb8141d15eb71ccd6f5a37ee2ae59fd65c4822fdb141e3b6e5f0ed62` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.3/Gilak-1.0.3-macos-arm64.zip.sha256))
+- Direct link: [`Gilak-1.0.4-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.4/Gilak-1.0.4-macos-arm64.zip)
+- SHA-256: `1f3c77c79228660e6e06be4cf4b79823e4a0242b6eac3091c49dc1a0dcb2a422` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.4/Gilak-1.0.4-macos-arm64.zip.sha256))
 
 1. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 2. This is a signed, unnotarized build. If macOS blocks the first launch, go to **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway**. Confirm when prompted.

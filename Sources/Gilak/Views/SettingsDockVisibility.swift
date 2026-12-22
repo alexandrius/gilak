@@ -16,8 +16,18 @@ struct SettingsDockVisibility: NSViewRepresentable {
     static func update(for window: NSWindow?, showingSettings: Bool) {
         let visible = window?.isVisible == true && window?.isMiniaturized == false && !NSApp.isHidden
         let policy: NSApplication.ActivationPolicy = showingSettings && visible ? .regular : .accessory
-        if NSApp.activationPolicy() != policy {
-            NSApp.setActivationPolicy(policy)
+        guard NSApp.activationPolicy() != policy else { return }
+
+        let keepWindowInFront = policy == .accessory && visible && (NSApp.isActive || window?.isKeyWindow == true)
+        if NSApp.setActivationPolicy(policy), keepWindowInFront {
+            // Becoming an accessory can yield focus to the previous app.
+            DispatchQueue.main.async { [weak window] in
+                guard let window, window.isVisible, !window.isMiniaturized, !NSApp.isHidden,
+                      NSApp.activationPolicy() == .accessory else { return }
+                NSApp.activate(ignoringOtherApps: true)
+                window.makeKeyAndOrderFront(nil)
+                window.orderFrontRegardless()
+            }
         }
     }
 
