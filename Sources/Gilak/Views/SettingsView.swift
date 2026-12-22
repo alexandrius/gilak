@@ -235,10 +235,6 @@ struct SettingsView: View {
                 }
                 StatusPill(title: "Granted", tint: Theme.mint, systemImage: "checkmark")
             } else {
-                Button("Open Settings") {
-                    coordinator.openAccessibilitySettings()
-                }
-                .buttonStyle(.bordered)
                 Button(PermissionGuidance.primaryButtonTitle) {
                     coordinator.requestAccessibility()
                 }
@@ -282,10 +278,11 @@ struct SettingsView: View {
     }
 
     private var footer: some View {
-        HStack(spacing: 11) {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        return HStack(spacing: 11) {
             AppLogoView(size: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Gilak 1.0")
+                Text(version.map { "Gilak \($0)" } ?? "Gilak")
                     .font(.system(size: 12, weight: .semibold))
                 Text("Local-only keyboard layout memory for macOS. Built with SwiftUI. No network, no keystroke logging, no activity history, no telemetry.")
                     .font(.system(size: 11))

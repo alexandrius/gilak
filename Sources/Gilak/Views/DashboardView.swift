@@ -253,18 +253,11 @@ struct PermissionBanner: View {
 
             Spacer(minLength: 8)
 
-            VStack(spacing: 7) {
-                Button(PermissionGuidance.primaryButtonTitle) {
-                    coordinator.requestAccessibility()
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.accent)
-
-                Button("Open Settings") {
-                    coordinator.openAccessibilitySettings()
-                }
-                .buttonStyle(.bordered)
+            Button(PermissionGuidance.primaryButtonTitle) {
+                coordinator.requestAccessibility()
             }
+            .buttonStyle(.borderedProminent)
+            .tint(Theme.accent)
             .fixedSize()
         }
         .padding(16)
@@ -375,7 +368,7 @@ struct ActiveContextCard: View {
             Spacer(minLength: 10)
 
             if !coordinator.accessibilityGranted {
-                Button(PermissionGuidance.usesScopedOverrideFlow ? "Set Up Access" : "Enable full memory") {
+                Button(PermissionGuidance.primaryButtonTitle) {
                     coordinator.requestAccessibility()
                 }
                 .buttonStyle(.plain)

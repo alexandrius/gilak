@@ -65,6 +65,7 @@ final class AppCoordinator: ObservableObject {
     private let contextProvider: SystemContextProvider
     private let persistence: StatePersistence
     private let defaults: UserDefaults
+    private let permissionSetupPanel = PermissionSetupPanel()
     private var controller: LayoutMemoryController
     private var pollTask: Task<Void, Never>?
     private let contextQueue = DispatchQueue(label: "com.alex.gilak.context", qos: .userInitiated)
@@ -190,6 +191,7 @@ final class AppCoordinator: ObservableObject {
         let granted = AXIsProcessTrusted()
         if granted != accessibilityGranted {
             accessibilityGranted = granted
+            if granted { permissionSetupPanel.close() }
         }
 
         guard let source = layoutService.currentSource() else { return }
@@ -375,7 +377,11 @@ final class AppCoordinator: ObservableObject {
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            self?.openAccessibilitySettings()
+            guard let self else { return }
+            self.openAccessibilitySettings()
+            if !AXIsProcessTrusted() {
+                self.permissionSetupPanel.show { [weak self] in self?.openAccessibilitySettings() }
+            }
         }
         Task { @MainActor [weak self] in
             for delay in [1.0, 2.5, 5.0] {

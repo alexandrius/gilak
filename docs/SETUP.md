@@ -2,16 +2,18 @@
 
 ## Install
 
-Download [`Gilak-1.0.0-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.0/Gilak-1.0.0-macos-arm64.zip) (Apple Silicon, macOS 14+) from [GitHub Releases](https://github.com/alexandrius/gilak/releases/latest), unzip it, and move `Gilak.app` to `/Applications`.
+1. Download [`Gilak-1.0.1-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.1/Gilak-1.0.1-macos-arm64.zip) for Apple Silicon Macs running macOS 14 or later.
+2. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
+3. Gilak is signed and unnotarized. If macOS blocks the first launch, open **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway** for Gilak. Confirm when prompted. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
 
-This first build is signed but **not notarized yet**, so macOS may block the first launch. Right-click `Gilak.app` → **Open**, or go to **System Settings › Privacy & Security** and click **Open Anyway**. You only need to do this once per copy. On Intel Macs, build from source with `make app` instead.
+On Intel Macs, build from source with `make app`.
 
 ## Window and web access
 
 Gilak uses macOS Accessibility APIs to identify the focused window and read the document URL exposed by a browser. App-level layout memory is available before you grant access.
 
-1. Launch the copy of Gilak you plan to keep using. Click **Set Up Access** or **Grant Access**.
-2. Open the pane Gilak indicates under **System Settings › Privacy & Security**.
+1. Launch the installed copy of Gilak and click **Set Up Access**. Gilak opens System Settings and shows a floating helper with its app icon.
+2. In **System Settings › Privacy & Security**, open the pane shown in the helper.
 
    | macOS | Pane |
    | --- | --- |
@@ -19,8 +21,9 @@ Gilak uses macOS Accessibility APIs to identify the focused window and read the 
    | 27.0–27.2 | Device Control and Data Access |
    | 14–26 | Accessibility |
 
-3. On macOS 27.3 and later, click **+**, choose Gilak, and select **Choose Apps**. Select the apps that should get separate window or chat rules. For Telegram Web, add both your browser and the installed web app if you use both. Choose when access is allowed and click **Done**. In the earlier panes, turn on Gilak.
-4. Switch to another app once and check Gilak’s Overview.
+3. Drag the **Gilak.app** icon from the helper into the app list. You can also click **+** in the list and choose Gilak from **Applications**.
+4. On macOS 27.3 and later, select **Choose Apps**, pick the apps that should get separate window or chat rules, and click **Done**. For Telegram Web, add both your browser and the installed web app if you use both. In the earlier panes, turn on Gilak in the list.
+5. Switch to another app once and check Gilak’s Overview.
 
 Gilak’s access is limited to the apps you selected when using **Choose Apps**. Other apps use app-level memory. Gilak uses the focused app, its window title and bounds, and the browser’s document URL for context detection. This setup uses a single macOS permission class.
 

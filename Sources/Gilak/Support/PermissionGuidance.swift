@@ -30,33 +30,21 @@ enum PermissionGuidance {
     // MARK: Dashboard banner
 
     static var bannerTitle: String {
-        if usesScopedOverrideFlow {
-            return "Set up window & chat memory — choose apps, not full access"
-        }
-        if usesDeviceControlNaming {
-            return "Grant Device Control and Data Access for full memory"
-        }
-        return "Grant Accessibility access for full memory"
+        "Set up window and chat memory"
     }
 
     static var bannerBody: String {
-        if usesScopedOverrideFlow {
-            return "macOS 27.3+ calls this System & App Protection Override. Click Set Up Access, then in System Settings click +, choose Gilak, click Choose Apps, and add only the apps you want separate rules for — e.g. Chrome, Telegram Web, Terminal, Finder."
-        }
-        if usesDeviceControlNaming {
-            return "Per-window rules and web chat detection use Device Control and Data Access. Gilak reads only the focused window title/bounds and browser document URL — never page contents, messages, files, photos, or keystrokes."
-        }
-        return "Per-window rules and web chat detection need macOS Accessibility. Gilak reads only the focused window title/bounds and browser document URL — never page contents, messages, files, photos, or keystrokes."
+        "Set Up Access opens \(paneName) and a helper with a draggable Gilak icon. App-level memory is already available."
     }
 
     /// Only shown on macOS 27.3+, where the broad override produces Apple's scary warning sheet.
     static var bannerNote: String? {
         guard usesScopedOverrideFlow else { return nil }
-        return "Avoid “Override System Protections”: it triggers Apple’s broad “all your data” warning. With Choose Apps, apps you don’t add simply keep app-level memory."
+        return "Select Choose Apps to grant access only to the browser or apps you want Gilak to distinguish."
     }
 
     static var primaryButtonTitle: String {
-        usesScopedOverrideFlow ? "Set Up Access" : "Grant Access"
+        "Set Up Access"
     }
 
     static var menuActionTitle: String {
@@ -88,18 +76,18 @@ enum PermissionGuidance {
     }
 
     static var setupSteps: [String] {
-        if usesScopedOverrideFlow {
-            return [
-                "Open System Settings › Privacy & Security › System & App Protection Override (Set Up Access opens it and registers Gilak under Recently Requested).",
-                "Click + and choose Gilak.",
-                "Click Choose Apps — not Override System Protections. Select only the apps you want separate rules for, e.g. Google Chrome, Telegram Web, Terminal, Finder, and set each to At Any Time (or Ask First).",
-                "Click Done. Apps you don’t add simply keep app-level memory; no file, message, or photo access is needed."
-            ]
-        }
-        return [
-            "Open System Settings › Privacy & Security › \(paneName).",
-            "Turn on Gilak."
+        [
+            "Click Set Up Access to open \(settingsPath).",
+            "Drag Gilak.app from the helper into the app list, or click + and choose Gilak.app.",
+            permissionConfirmation
         ]
+    }
+
+    static var permissionConfirmation: String {
+        if usesScopedOverrideFlow {
+            return "Select Choose Apps, pick the apps you want Gilak to distinguish, and click Done."
+        }
+        return "Turn on Gilak in the list and confirm the change if macOS asks."
     }
 
     static var privacyNote: String {
