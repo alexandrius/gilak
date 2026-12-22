@@ -253,13 +253,11 @@ struct SettingsView: View {
             Spacer(minLength: 12)
 
             if coordinator.accessibilityGranted {
-                if PermissionGuidance.usesScopedOverrideFlow {
-                    Button("Manage Apps…") {
-                        coordinator.openAccessibilitySettings()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                Button("Manage Access…") {
+                    coordinator.requestAccessibility()
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
                 StatusPill(title: "Granted", tint: Theme.mint, systemImage: "checkmark")
             } else {
                 Button(PermissionGuidance.primaryButtonTitle) {

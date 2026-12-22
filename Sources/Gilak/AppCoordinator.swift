@@ -229,7 +229,9 @@ final class AppCoordinator: ObservableObject {
         let granted = AXIsProcessTrusted()
         if granted != accessibilityGranted {
             accessibilityGranted = granted
-            if granted { permissionSetupPanel.close() }
+            if granted && !PermissionGuidance.usesScopedOverrideFlow {
+                permissionSetupPanel.close()
+            }
         }
 
         guard let source = layoutService.currentSource() else { return }
@@ -412,16 +414,17 @@ final class AppCoordinator: ObservableObject {
     // MARK: Permissions
 
     func requestAccessibility() {
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            guard let self else { return }
-            self.openAccessibilitySettings()
-            if !AXIsProcessTrusted() {
-                self.permissionSetupPanel.show { [weak self] in self?.openAccessibilitySettings() }
-            }
+        let needsAccess = !AXIsProcessTrusted()
+        if needsAccess {
+            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(options)
         }
+        // Give System Settings time to put its window on screen before placing the guide.
         Task { @MainActor [weak self] in
+            if needsAccess { try? await Task.sleep(for: .milliseconds(350)) }
+            self?.openAccessibilitySettings()
+            try? await Task.sleep(for: .milliseconds(450))
+            self?.permissionSetupPanel.show { [weak self] in self?.openAccessibilitySettings() }
             for delay in [1.0, 2.5, 5.0] {
                 try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
                 guard let self else { break }
