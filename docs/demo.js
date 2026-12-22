@@ -62,11 +62,26 @@ let mode;
 let insertingLayoutText = false;
 
 function layoutCharacter(layout, position, shifted, capsLock = false) {
-  if (capsLock && layout === "GE") {
-    return keyCodes[position] === "IntlBackslash" ? "" : layoutCharacters.EN[Number(shifted)][position];
-  }
   const character = layoutCharacters[layout][Number(shifted)][position].trim();
-  return capsLock ? character.toUpperCase() : character;
+  return capsLock && layout !== "GE" ? character.toUpperCase() : character;
+}
+
+function mapTypedText(text) {
+  const layout = chats[chatButtons[activeChat].dataset.chat].code;
+  return Array.from(text, (character) => {
+    // Without a physical key code, map only letters from the three demo
+    // alphabets. A virtual keyboard's punctuation is already literal.
+    const sourceLayout = /^[a-z]$/i.test(character) ? "EN"
+      : /^[а-яё]$/i.test(character) ? "RU"
+      : /^[ა-ჰ]$/.test(character) ? "GE"
+      : null;
+    if (!sourceLayout || sourceLayout === layout) return character;
+
+    const [plain, shifted] = layoutCharacters[sourceLayout];
+    const plainPosition = plain.indexOf(character);
+    if (plainPosition !== -1) return layoutCharacter(layout, plainPosition, false);
+    return layoutCharacter(layout, shifted.indexOf(character), true);
+  }).join("");
 }
 
 function insertLayoutText(text) {
@@ -97,6 +112,7 @@ function showChat(index, announce = false) {
   messages.querySelector(".outgoing").textContent = chat.messages[1];
   layoutName.dataset.layout = chat.code;
   layoutName.textContent = chat.layout;
+  messageDraft.lang = chat.language;
   if (announce) announcement.textContent = chat.name + " · " + chat.layout;
 }
 
@@ -107,6 +123,7 @@ function typeSampleReply() {
   const letters = Array.from(chat.reply);
   let index = 0;
   function typeLetter() {
+    if (mode !== "auto" || document.activeElement === messageDraft) return;
     messageDraft.value += letters[index++];
     if (index < letters.length) typingTimer = setTimeout(typeLetter, typingDelay);
   }
@@ -115,6 +132,11 @@ function typeSampleReply() {
 }
 
 function advanceChat() {
+  if (document.activeElement === messageDraft) {
+    takeControl();
+    return;
+  }
+
   showChat((activeChat + 1) % chatButtons.length);
   typeSampleReply();
   timer = setTimeout(advanceChat, switchDelay);
@@ -162,6 +184,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 chatButtons.forEach((button, index) => {
   button.addEventListener("click", () => {
+    button.focus({ preventScroll: true });
     takeControl();
     showChat(index, true);
   });
@@ -173,7 +196,7 @@ messageDraft.addEventListener("keydown", (event) => {
   const position = keyCodes.indexOf(event.code);
   if (position === -1) return;
 
-  const layout = layoutName.dataset.layout;
+  const layout = chats[chatButtons[activeChat].dataset.chat].code;
   const text = layoutCharacter(layout, position, event.shiftKey, event.getModifierState("CapsLock"));
   if (layout === "EN" && text === event.key) return;
 
@@ -183,25 +206,26 @@ messageDraft.addEventListener("keydown", (event) => {
 
 messageDraft.addEventListener("beforeinput", (event) => {
   // Virtual keyboards may send a character with no physical key code.
-  if (insertingLayoutText || !event.cancelable || event.isComposing || event.inputType !== "insertText" || event.data?.length !== 1) return;
+  if (insertingLayoutText || !event.cancelable || event.isComposing || event.inputType !== "insertText" || !event.data) return;
 
-  const layout = layoutName.dataset.layout;
-  if (layout === "EN") return;
-
-  const [plain, shifted] = layoutCharacters.EN;
-  const plainPosition = plain.indexOf(event.data);
-  const position = plainPosition === -1 ? shifted.indexOf(event.data) : plainPosition;
-  if (position === -1) return;
-
-  const text = layoutCharacter(layout, position, plainPosition === -1);
+  const text = mapTypedText(event.data);
   if (text === event.data) return;
 
   event.preventDefault();
   insertLayoutText(text);
 });
 
-messageDraft.addEventListener("input", () => {
+messageDraft.addEventListener("input", (event) => {
   takeControl();
+  // Some browser edits are only observable once the text has been inserted.
+  if (!insertingLayoutText && !event.isComposing && event.inputType === "insertText" && event.data) {
+    const end = messageDraft.selectionStart;
+    const start = end - event.data.length;
+    const text = mapTypedText(event.data);
+    if (text !== event.data && start >= 0 && messageDraft.value.slice(start, end) === event.data) {
+      messageDraft.setRangeText(text, start, end, "end");
+    }
+  }
   userDrafts.set(activeChat, messageDraft.value);
 });
 messageDraft.addEventListener("blur", () => {
@@ -220,6 +244,7 @@ for (const eventName of ["pointermove", "wheel"]) {
 }
 
 playback.addEventListener("click", () => {
+  playback.focus({ preventScroll: true });
   if (mode === "auto") takeControl();
   else startAutoplay(true);
 });
