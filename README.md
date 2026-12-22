@@ -18,12 +18,14 @@
 
 Change the input source with the standard macOS shortcut or input menu. Gilak learns your choice and restores it when you return. The menu bar shows the active layout and lets you pause monitoring. Open **Layout Rules** to search, change, or forget a rule.
 
+Use **Check for Updates…** in the menu bar or **Updates** in Gilak’s Settings. Gilak appears in the Dock while its Settings view is open.
+
 ## Download
 
-[**Download Gilak 1.0.1 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.1) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
+[**Download Gilak 1.0.2 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.2) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
 
-- Direct link: [`Gilak-1.0.1-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.1/Gilak-1.0.1-macos-arm64.zip)
-- SHA-256: `ce37f5731aba3ac532af326e2f785ec4ddeb2f7a2577caf98500192183f2e67d` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.1/Gilak-1.0.1-macos-arm64.zip.sha256))
+- Direct link: [`Gilak-1.0.2-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.2/Gilak-1.0.2-macos-arm64.zip)
+- SHA-256: `738f4cc1f8269e9da81e55e1a2e7be855f8a960e5d80f2a3d883f36a3faf4b25` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.2/Gilak-1.0.2-macos-arm64.zip.sha256))
 
 1. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 2. This is a signed, unnotarized build. If macOS blocks the first launch, go to **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway**. Confirm when prompted.
@@ -56,7 +58,7 @@ Browser tabs are keyed by URL. The rule uses the host, path, and fragment, and i
 
 ## Privacy
 
-Rules are stored in `~/Library/Application Support/Gilak/state.json`. A rule can include a window title or browser URL. Gilak has no networking, analytics, accounts, or keystroke logging. It skips recognized private browser windows and keeps no activity history. You can remove individual rules or clear them all from the app.
+Rules are stored in `~/Library/Application Support/Gilak/state.json`. A rule can include a window title or browser URL. **Check for Updates** contacts GitHub for release metadata. Layout memory stays on your Mac, and Gilak has no analytics, accounts, keystroke logging, or activity history. It skips recognized private browser windows. You can remove individual rules or clear them all from the app.
 
 ## Development
 

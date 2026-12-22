@@ -13,6 +13,10 @@ struct SettingsView: View {
                     subtitle: "Tune what Gilak remembers and how it watches for changes."
                 )
 
+                settingsCard(title: "Updates", icon: "arrow.clockwise.circle.fill", tint: Theme.accent) {
+                    updateRow
+                }
+
                 settingsCard(title: "Memory", icon: "brain.head.profile", tint: Theme.accent) {
                     SettingToggleRow(
                         title: "Monitoring",
@@ -165,7 +169,7 @@ struct SettingsView: View {
                         }
 
                         HStack(spacing: 10) {
-                            Text("Everything stays on this Mac: only layout rules, no activity history, no account, analytics, or network requests.")
+                            Text("Layout rules stay on this Mac. Check for Updates contacts GitHub on request. Gilak has no analytics or activity history.")
                                 .font(.system(size: 11.5))
                                 .foregroundStyle(.secondary)
                             Spacer()
@@ -200,6 +204,29 @@ struct SettingsView: View {
     }
 
     // MARK: - Subviews
+
+    private var updateRow: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                if let version = coordinator.appVersion {
+                    Text("Gilak \(version) installed")
+                        .font(.system(size: 13, weight: .semibold))
+                }
+                Text(coordinator.updateStatus.detail)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            if case .available(let update) = coordinator.updateStatus {
+                Link("View Release", destination: update.releaseURL)
+                    .buttonStyle(.borderedProminent)
+            }
+            Button("Check for Updates") { coordinator.checkForUpdates() }
+                .buttonStyle(.bordered)
+                .disabled(coordinator.updateStatus == .checking)
+        }
+    }
 
     private var permissionRow: some View {
         HStack(spacing: 12) {
@@ -278,13 +305,12 @@ struct SettingsView: View {
     }
 
     private var footer: some View {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-        return HStack(spacing: 11) {
+        HStack(spacing: 11) {
             AppLogoView(size: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(version.map { "Gilak \($0)" } ?? "Gilak")
+                Text(coordinator.appVersion.map { "Gilak \($0)" } ?? "Gilak")
                     .font(.system(size: 12, weight: .semibold))
-                Text("Local-only keyboard layout memory for macOS. Built with SwiftUI. No network, no keystroke logging, no activity history, no telemetry.")
+                Text("Keyboard layout memory stays on your Mac.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }

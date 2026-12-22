@@ -54,6 +54,10 @@ struct MenuBarView: View {
         Button("Settings…") {
             openMain(.settings)
         }
+        Button("Check for Updates…") {
+            openMain(.settings)
+            coordinator.checkForUpdates()
+        }
 
         Divider()
 

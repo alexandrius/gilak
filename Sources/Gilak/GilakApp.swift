@@ -25,6 +25,7 @@ struct GilakApp: App {
         } label: {
             MenuBarLabel()
                 .environmentObject(coordinator)
+                .task { coordinator.start() }
         }
         .menuBarExtraStyle(.menu)
     }
@@ -32,7 +33,7 @@ struct GilakApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.regular)
+        NSApp.setActivationPolicy(.accessory)
         NSApp.activate(ignoringOtherApps: true)
     }
 
@@ -45,7 +46,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let window = sender.windows.first(where: {
                 $0.canBecomeMain && ($0.title == "Gilak" || $0.identifier?.rawValue.contains("main") == true)
             }) ?? sender.windows.first(where: { $0.canBecomeMain && $0.level == .normal })
-            window?.makeKeyAndOrderFront(nil)
+            if let window {
+                window.makeKeyAndOrderFront(nil)
+                sender.activate(ignoringOtherApps: true)
+            }
         }
         return true
     }

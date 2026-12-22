@@ -605,7 +605,7 @@ struct HowItWorksCard: View {
 
             HStack(spacing: 6) {
                 Image(systemName: "lock.shield.fill")
-                Text("100% local · no network · no analytics · no activity history")
+                Text("Layouts stay on this Mac · no analytics · no activity history")
             }
             .font(.system(size: 11))
             .foregroundStyle(.secondary)

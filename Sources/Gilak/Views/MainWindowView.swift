@@ -22,6 +22,10 @@ struct MainWindowView: View {
         }
         .frame(minWidth: 1060, minHeight: 700)
         .background(Color(nsColor: .windowBackgroundColor))
+        .background {
+            SettingsDockVisibility(windowChanged: coordinator.setMainWindow)
+                .frame(width: 0, height: 0)
+        }
         .task {
             coordinator.start()
         }

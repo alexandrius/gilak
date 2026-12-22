@@ -46,6 +46,7 @@ final class AppCoordinator: ObservableObject {
     @Published private(set) var accessibilityGranted: Bool
     @Published private(set) var isStarted = false
     @Published private(set) var launchAtLoginEnabled: Bool
+    @Published private(set) var updateStatus: UpdateStatus = .idle
     @Published var launchAtLoginMessage: String?
     @Published private(set) var persistenceError: String?
 
@@ -56,7 +57,9 @@ final class AppCoordinator: ObservableObject {
         }
     }
 
-    @Published var selectedSection: SidebarSection = .dashboard
+    @Published var selectedSection: SidebarSection = .dashboard {
+        didSet { updateDockVisibility() }
+    }
     @Published var selectedRulesScope: ContextScope = .web
 
     // MARK: Private state
@@ -66,6 +69,8 @@ final class AppCoordinator: ObservableObject {
     private let persistence: StatePersistence
     private let defaults: UserDefaults
     private let permissionSetupPanel = PermissionSetupPanel()
+    private let updateChecker = GitHubUpdateChecker()
+    private weak var mainWindow: NSWindow?
     private var controller: LayoutMemoryController
     private var pollTask: Task<Void, Never>?
     private let contextQueue = DispatchQueue(label: "com.alex.gilak.context", qos: .userInitiated)
@@ -75,6 +80,38 @@ final class AppCoordinator: ObservableObject {
     private var distributedObservers: [NSObjectProtocol] = []
     private var lastTickAt = Date.distantPast
     private var lastLayoutRefresh = Date.distantPast
+
+    func setMainWindow(_ window: NSWindow?) {
+        mainWindow = window
+        updateDockVisibility()
+    }
+
+    private func updateDockVisibility() {
+        SettingsDockVisibility.update(for: mainWindow, showingSettings: selectedSection == .settings)
+    }
+
+    var appVersion: String? {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+    }
+
+    func checkForUpdates() {
+        guard updateStatus != .checking else { return }
+        guard let appVersion else {
+            updateStatus = .failed
+            return
+        }
+        updateStatus = .checking
+
+        let checker = updateChecker
+        Task { [weak self] in
+            do {
+                let update = try await checker.newerRelease(than: appVersion)
+                self?.updateStatus = update.map { .available($0) } ?? .upToDate
+            } catch {
+                self?.updateStatus = .failed
+            }
+        }
+    }
 
     // MARK: Init
 
@@ -183,6 +220,7 @@ final class AppCoordinator: ObservableObject {
         let now = Date()
         if !force, now.timeIntervalSince(lastTickAt) < 0.025 { return }
         lastTickAt = now
+        updateDockVisibility()
 
         if now.timeIntervalSince(lastLayoutRefresh) >= 5 {
             refreshLayouts(now: now)

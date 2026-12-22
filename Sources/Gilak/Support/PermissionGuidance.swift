@@ -92,7 +92,7 @@ enum PermissionGuidance {
 
     static var privacyNote: String {
         if usesScopedOverrideFlow {
-            return "What Gilak actually reads: only the frontmost app, focused window bounds/title/id, and the browser document URL. It has no code to read files, Messages, Mail, browser content, photos, or keystrokes, and makes no network requests. macOS labels this API “Read, Change, Delete, and Export All Your Data” because System & App Protection Override is a broad system switch — not because Gilak asks for those apps. Use Choose Apps to limit it."
+            return "Gilak reads the frontmost app, focused window title, bounds and ID, and the browser document URL to match a layout rule. Use Choose Apps to limit window and URL access to the apps you select."
         }
         return "Gilak never records keystrokes, reads page text, or runs JavaScript. It reads only the frontmost app, focused window bounds/title/id, and the document URL exposed by macOS Accessibility."
     }
