@@ -110,9 +110,7 @@ h2 { margin-top: 11px; color: var(--ink); font-size: clamp(31px, 4.3vw, 58px); l
 .demo-brand { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 750; }
 .message-mark { position: relative; display: inline-block; width: 15px; height: 12px; border: 1.7px solid var(--accent); border-radius: 4px; }
 .message-mark::after { position: absolute; bottom: -4px; left: 2px; width: 5px; height: 5px; border-left: 1.7px solid var(--accent); transform: skewY(-37deg); background: #f3f5f6; content: ""; }
-.playback { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: 4px 8px; font-size: 11px; font-weight: 650; color: var(--muted); }
-.playback-button { min-height: 34px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
-.playback-button:hover { background: var(--selected); border-color: var(--line-strong); }
+.playback-state { font-size: 11px; font-weight: 650; color: var(--muted); }
 
 .chat-window { display: grid; grid-template-columns: minmax(121px, .9fr) minmax(0, 2.05fr); }
 .chat-list { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 9px 7px; border-right: 1px solid var(--line); background: var(--surface); }

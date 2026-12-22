@@ -47,7 +47,6 @@ const messages = demo.querySelector("#messages");
 const layoutName = demo.querySelector("#layout-name");
 const composer = demo.querySelector(".composer");
 const messageDraft = demo.querySelector("#message-draft");
-const playback = demo.querySelector("#playback-button");
 const playbackState = demo.querySelector("#playback-state");
 const announcement = demo.querySelector("#demo-announcement");
 
@@ -147,8 +146,9 @@ function startAutoplay(advanceNow = false) {
   clearTimeout(typingTimer);
   mode = "auto";
   playbackState.textContent = "Autoplay";
-  playback.textContent = "Pause for 30s";
   if (advanceNow) {
+    // Leave the editor before switching away from the user's saved draft.
+    messageDraft.blur();
     advanceChat();
   } else {
     typeSampleReply();
@@ -163,21 +163,16 @@ function takeControl() {
   clearTimeout(typingTimer);
   mode = "manual";
   playbackState.textContent = "Your turn";
-  playback.textContent = "Resume autoplay";
-  if (document.activeElement !== messageDraft) {
-    timer = setTimeout(() => startAutoplay(true), idleDelay);
-  }
+  timer = setTimeout(() => startAutoplay(true), idleDelay);
 }
 
 chatList.hidden = false;
 composer.hidden = false;
-playback.hidden = false;
 playbackState.hidden = false;
 
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
   mode = "reduced-motion";
   playbackState.textContent = "Autoplay off";
-  playback.textContent = "Start autoplay";
 } else {
   startAutoplay();
 }
@@ -228,26 +223,14 @@ messageDraft.addEventListener("input", (event) => {
   }
   userDrafts.set(activeChat, messageDraft.value);
 });
-messageDraft.addEventListener("blur", () => {
-  if (mode === "manual") takeControl();
-});
-
 for (const eventName of ["pointerdown", "keydown", "focusin"]) {
-  demo.addEventListener(eventName, (event) => {
-    if (event.target !== playback) takeControl();
-  });
+  demo.addEventListener(eventName, takeControl);
 }
 for (const eventName of ["pointermove", "wheel"]) {
   demo.addEventListener(eventName, () => {
     if (mode === "manual") takeControl();
   }, { passive: true });
 }
-
-playback.addEventListener("click", () => {
-  playback.focus({ preventScroll: true });
-  if (mode === "auto") takeControl();
-  else startAutoplay(true);
-});
 
 document.querySelectorAll("[data-context-demo]").forEach((example) => {
   const choices = example.querySelectorAll("button");

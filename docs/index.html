@@ -72,16 +72,13 @@
           <p class="eyebrow">How it works</p>
           <h2 id="workflow-title">Different chats.<br>Different keyboards.</h2>
           <p>Choose a layout once in each chat. When you come back, Gilak switches it for you.</p>
-          <p id="demo-help" class="demo-help">Type in the message field to try that chat’s layout. Autoplay resumes after 30 seconds of inactivity once you leave the field.</p>
+          <p id="demo-help" class="demo-help">Type in the message field to try that chat’s layout. Autoplay resumes after 30 seconds of inactivity.</p>
         </div>
 
         <div class="chat-demo" role="group" aria-label="Simulated chat" aria-describedby="demo-help">
           <div class="demo-toolbar">
             <span class="demo-brand"><span class="message-mark" aria-hidden="true"></span> Chats</span>
-            <div class="playback">
-              <span id="playback-state" hidden>Autoplay</span>
-              <button id="playback-button" class="playback-button" type="button" hidden>Pause</button>
-            </div>
+            <span id="playback-state" class="playback-state" hidden>Autoplay</span>
           </div>
           <div class="chat-window">
             <div class="chat-list" role="group" aria-label="Sample chats" hidden>
