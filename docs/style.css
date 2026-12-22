@@ -58,17 +58,15 @@ section[id], figure[id] { scroll-margin-top: 18px; }
   isolation: isolate;
   margin-top: -54px;
   padding: clamp(98px, 8vw, 132px) clamp(13px, 5vw, 78px) 0;
-  border-radius: inherit;
 }
 .hero::before {
   position: absolute;
   z-index: -1;
-  inset: 0 0 20%;
-  border-radius: 46px 46px 42% 42% / 46px 46px 9% 9%;
+  inset: 0;
   background:
-    linear-gradient(180deg, #fff9, transparent 27%, transparent 70%, #f6f7f9aa),
     repeating-linear-gradient(0deg, #fff3 0 1px, #fff0 1px 3px),
     linear-gradient(115deg, #fbfcfd 4%, #d8dde2 33%, #f5f7f9 58%, #ccd3da 88%);
+  mask-image: linear-gradient(to bottom, transparent, #0002 9%, #000 30%, #000 48%, #0008 68%, #0002 86%, transparent);
   content: "";
 }
 .hero-copy { text-align: center; padding-inline: 3px; }
