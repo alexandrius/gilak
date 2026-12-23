@@ -13,21 +13,66 @@ struct SettingsDockVisibility: NSViewRepresentable {
 
     func updateNSView(_ view: WindowObserver, context: Context) {}
 
-    static func update(for window: NSWindow?, showingSettings: Bool) {
-        let visible = window?.isVisible == true && window?.isMiniaturized == false && !NSApp.isHidden
-        let policy: NSApplication.ActivationPolicy = showingSettings && visible ? .regular : .accessory
-        guard NSApp.activationPolicy() != policy else { return }
+    @MainActor
+    final class Policy {
+        private weak var raisedWindow: NSWindow?
+        private var originalLevel: NSWindow.Level = .normal
+        private var restoration: Task<Void, Never>?
+        private var pendingPolicy: NSApplication.ActivationPolicy?
 
-        let keepWindowInFront = policy == .accessory && visible && (NSApp.isActive || window?.isKeyWindow == true)
-        if NSApp.setActivationPolicy(policy), keepWindowInFront {
-            // Becoming an accessory can yield focus to the previous app.
-            DispatchQueue.main.async { [weak window] in
+        func update(for window: NSWindow?, showingSettings: Bool) {
+            let visible = window?.isVisible == true && window?.isMiniaturized == false && !NSApp.isHidden
+            let policy: NSApplication.ActivationPolicy = showingSettings && visible ? .regular : .accessory
+            if pendingPolicy == policy && visible && raisedWindow === window { return }
+            if NSApp.activationPolicy() == policy {
+                restoreWindowLevel()
+                return
+            }
+
+            guard visible, let window, NSApp.isActive || window.isKeyWindow || raisedWindow === window else {
+                restoreWindowLevel()
+                NSApp.setActivationPolicy(policy)
+                return
+            }
+
+            restoration?.cancel()
+            if raisedWindow !== window {
+                restoreWindowLevel()
+                // Hold the window in front across both directions of the Dock handoff.
+                raisedWindow = window
+                originalLevel = window.level
+                window.level = .floating
+            }
+            window.orderFrontRegardless()
+            pendingPolicy = policy
+
+            restoration = Task { @MainActor [weak self, weak window] in
+                // Let WindowServer commit the new level before changing the Dock policy.
+                try? await Task.sleep(for: .milliseconds(45))
+                guard !Task.isCancelled, let self else { return }
                 guard let window, window.isVisible, !window.isMiniaturized, !NSApp.isHidden,
-                      NSApp.activationPolicy() == .accessory else { return }
+                      NSApp.setActivationPolicy(policy) else {
+                    self.restoreWindowLevel()
+                    return
+                }
                 NSApp.activate(ignoringOtherApps: true)
                 window.makeKeyAndOrderFront(nil)
-                window.orderFrontRegardless()
+                // The policy change and reactivation can arrive on different turns.
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                let keepInFront = window.isVisible && !window.isMiniaturized
+                    && !NSApp.isHidden && (NSApp.isActive || window.isKeyWindow)
+                self.restoreWindowLevel()
+                if keepInFront { window.orderFrontRegardless() }
             }
+        }
+
+        private func restoreWindowLevel() {
+            restoration?.cancel()
+            restoration = nil
+            pendingPolicy = nil
+            raisedWindow?.level = originalLevel
+            raisedWindow = nil
         }
     }
 

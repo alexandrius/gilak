@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Download [`Gilak-1.0.4-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.4/Gilak-1.0.4-macos-arm64.zip) for Apple Silicon Macs running macOS 14 or later.
+1. Download [`Gilak-1.0.5-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.5/Gilak-1.0.5-macos-arm64.zip) for Apple Silicon Macs running macOS 14 or later.
 2. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 3. Gilak is signed and unnotarized. If macOS blocks the first launch, open **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway** for Gilak. Confirm when prompted. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
 

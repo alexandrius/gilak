@@ -70,6 +70,7 @@ final class AppCoordinator: ObservableObject {
     private let defaults: UserDefaults
     private let permissionSetupPanel = PermissionSetupPanel()
     private let updateChecker = GitHubUpdateChecker()
+    private let dockPolicy = SettingsDockVisibility.Policy()
     private weak var mainWindow: NSWindow?
     private var controller: LayoutMemoryController
     private var pollTask: Task<Void, Never>?
@@ -87,7 +88,7 @@ final class AppCoordinator: ObservableObject {
     }
 
     private func updateDockVisibility() {
-        SettingsDockVisibility.update(for: mainWindow, showingSettings: selectedSection == .settings)
+        dockPolicy.update(for: mainWindow, showingSettings: selectedSection == .settings)
     }
 
     var appVersion: String? {
