@@ -18,14 +18,14 @@
 
 Change the input source with the standard macOS shortcut or input menu. Gilak learns your choice and restores it when you return. The menu bar shows the active layout and lets you pause monitoring. Open **Layout Rules** to search, change, or forget a rule.
 
-Use **Check for Updates…** in the menu bar or **Updates** in Gilak’s Settings. Gilak appears in the Dock while its Settings view is open.
+Use **Check for Updates…** in the menu bar or **Updates** in Gilak’s Settings. Gilak appears in the Dock while its main window is open.
 
 ## Download
 
-[**Download Gilak 1.0.5 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.5) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
+[**Download Gilak 1.0.6 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.6) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
 
-- Direct link: [`Gilak-1.0.5-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.5/Gilak-1.0.5-macos-arm64.zip)
-- SHA-256: `d4b556d436b16329d83fc7e952007fa914010193c429939624b5adb457957f1a` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.5/Gilak-1.0.5-macos-arm64.zip.sha256))
+- Direct link: [`Gilak-1.0.6-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.6/Gilak-1.0.6-macos-arm64.zip)
+- SHA-256: `3ce2265b7828e9640e9be468cb73d09649cf803a860c8beaffd8882a3e57a87a` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.6/Gilak-1.0.6-macos-arm64.zip.sha256))
 
 1. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 2. This is a signed, unnotarized build. If macOS blocks the first launch, go to **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway**. Confirm when prompted.

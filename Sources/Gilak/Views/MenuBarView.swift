@@ -14,7 +14,7 @@ struct MenuBarLabel: View {
 
 struct MenuBarView: View {
     @EnvironmentObject private var coordinator: AppCoordinator
-    @Environment(\.openWindow) private var openWindow
+    let openMain: (SidebarSection) -> Void
 
     var body: some View {
         if let source = coordinator.currentSource {
@@ -98,14 +98,6 @@ struct MenuBarView: View {
         case .learned: return "First visit — layout learned"
         case .manual: return "Remembered just now"
         case .none: return nil
-        }
-    }
-
-    private func openMain(_ section: SidebarSection) {
-        coordinator.selectedSection = section
-        openWindow(id: "main")
-        DispatchQueue.main.async {
-            NSApp.activate(ignoringOtherApps: true)
         }
     }
 }

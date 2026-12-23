@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Download [`Gilak-1.0.5-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.5/Gilak-1.0.5-macos-arm64.zip) for Apple Silicon Macs running macOS 14 or later.
+1. Download [`Gilak-1.0.6-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.6/Gilak-1.0.6-macos-arm64.zip) for Apple Silicon Macs running macOS 14 or later.
 2. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 3. Gilak is signed and unnotarized. If macOS blocks the first launch, open **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway** for Gilak. Confirm when prompted. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
 
@@ -33,7 +33,7 @@ Add your layouts in **System Settings › Keyboard › Input Sources**. Open two
 
 In **Settings**, you can toggle web and window memory, control the app fallback, change polling speed, set up launch at login, reveal the rule file, or reset rules.
 
-Open **Check for Updates…** from the menu bar to check GitHub Releases. Gilak appears in the Dock while its Settings view is open.
+Open **Check for Updates…** from the menu bar to check GitHub Releases. Gilak appears in the Dock while its main window is open.
 
 ## Troubleshooting
 

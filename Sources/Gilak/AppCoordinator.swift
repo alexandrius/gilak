@@ -57,9 +57,7 @@ final class AppCoordinator: ObservableObject {
         }
     }
 
-    @Published var selectedSection: SidebarSection = .dashboard {
-        didSet { updateDockVisibility() }
-    }
+    @Published var selectedSection: SidebarSection = .dashboard
     @Published var selectedRulesScope: ContextScope = .web
 
     // MARK: Private state
@@ -70,8 +68,6 @@ final class AppCoordinator: ObservableObject {
     private let defaults: UserDefaults
     private let permissionSetupPanel = PermissionSetupPanel()
     private let updateChecker = GitHubUpdateChecker()
-    private let dockPolicy = SettingsDockVisibility.Policy()
-    private weak var mainWindow: NSWindow?
     private var controller: LayoutMemoryController
     private var pollTask: Task<Void, Never>?
     private let contextQueue = DispatchQueue(label: "com.alex.gilak.context", qos: .userInitiated)
@@ -81,15 +77,6 @@ final class AppCoordinator: ObservableObject {
     private var distributedObservers: [NSObjectProtocol] = []
     private var lastTickAt = Date.distantPast
     private var lastLayoutRefresh = Date.distantPast
-
-    func setMainWindow(_ window: NSWindow?) {
-        mainWindow = window
-        updateDockVisibility()
-    }
-
-    private func updateDockVisibility() {
-        dockPolicy.update(for: mainWindow, showingSettings: selectedSection == .settings)
-    }
 
     var appVersion: String? {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
@@ -221,7 +208,6 @@ final class AppCoordinator: ObservableObject {
         let now = Date()
         if !force, now.timeIntervalSince(lastTickAt) < 0.025 { return }
         lastTickAt = now
-        updateDockVisibility()
 
         if now.timeIntervalSince(lastLayoutRefresh) >= 5 {
             refreshLayouts(now: now)
