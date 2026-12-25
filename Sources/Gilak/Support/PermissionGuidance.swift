@@ -34,7 +34,7 @@ enum PermissionGuidance {
     }
 
     static var bannerBody: String {
-        "Set Up Access opens \(paneName) and a helper with a draggable Gilak icon. App-level memory is already available."
+        "Set Up Access opens \(paneName). Add Gilak in that pane. App-level memory is already available."
     }
 
     /// Only shown on macOS 27.3+, where the broad override produces Apple's scary warning sheet.
@@ -78,7 +78,7 @@ enum PermissionGuidance {
     static var setupSteps: [String] {
         [
             "Click Set Up Access to open \(settingsPath).",
-            "Drag Gilak.app from the helper into the app list, or click + and choose Gilak.app.",
+            "Click + in the app list and choose Gilak.app.",
             permissionConfirmation
         ]
     }

@@ -22,14 +22,14 @@ Use **Check for Updates…** in the menu bar or **Updates** in Gilak’s Setting
 
 ## Download
 
-[**Download Gilak 1.0.6 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.6) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
+[**Download Gilak 1.0.7 for macOS**](https://github.com/alexandrius/gilak/releases/tag/v1.0.7) — Apple Silicon (arm64), macOS 14 or later, ~1.6 MB.
 
-- Direct link: [`Gilak-1.0.6-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.6/Gilak-1.0.6-macos-arm64.zip)
-- SHA-256: `3ce2265b7828e9640e9be468cb73d09649cf803a860c8beaffd8882a3e57a87a` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.6/Gilak-1.0.6-macos-arm64.zip.sha256))
+- Direct link: [`Gilak-1.0.7-macos-arm64.zip`](https://github.com/alexandrius/gilak/releases/download/v1.0.7/Gilak-1.0.7-macos-arm64.zip)
+- SHA-256: `378ef3a9da2deb2a7cf369c73af8d6d28f2ed43811e5b25cab15d084dda7846f` ([checksum file](https://github.com/alexandrius/gilak/releases/download/v1.0.7/Gilak-1.0.7-macos-arm64.zip.sha256))
 
 1. Unzip the download, move `Gilak.app` to **Applications**, and open it once.
 2. This is a signed, unnotarized build. If macOS blocks the first launch, go to **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway**. Confirm when prompted.
-3. In Gilak, click **Set Up Access**. Follow the floating guide next to System Settings. [Setup & troubleshooting](docs/SETUP.md).
+3. In Gilak, click **Set Up Access**. Add Gilak in the macOS privacy pane that opens. [Setup & troubleshooting](docs/SETUP.md).
 
 Intel Macs can build from source below.
 

@@ -66,7 +66,6 @@ final class AppCoordinator: ObservableObject {
     private let contextProvider: SystemContextProvider
     private let persistence: StatePersistence
     private let defaults: UserDefaults
-    private let permissionSetupPanel = PermissionSetupPanel()
     private let updateChecker = GitHubUpdateChecker()
     private var controller: LayoutMemoryController
     private var pollTask: Task<Void, Never>?
@@ -216,9 +215,6 @@ final class AppCoordinator: ObservableObject {
         let granted = AXIsProcessTrusted()
         if granted != accessibilityGranted {
             accessibilityGranted = granted
-            if granted && !PermissionGuidance.usesScopedOverrideFlow {
-                permissionSetupPanel.close()
-            }
         }
 
         guard let source = layoutService.currentSource() else { return }
@@ -406,12 +402,10 @@ final class AppCoordinator: ObservableObject {
             let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
             _ = AXIsProcessTrustedWithOptions(options)
         }
-        // Give System Settings time to put its window on screen before placing the guide.
+        // Give the system prompt a moment to register before opening Settings.
         Task { @MainActor [weak self] in
             if needsAccess { try? await Task.sleep(for: .milliseconds(350)) }
             self?.openAccessibilitySettings()
-            try? await Task.sleep(for: .milliseconds(450))
-            self?.permissionSetupPanel.show { [weak self] in self?.openAccessibilitySettings() }
             for delay in [1.0, 2.5, 5.0] {
                 try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
                 guard let self else { break }
